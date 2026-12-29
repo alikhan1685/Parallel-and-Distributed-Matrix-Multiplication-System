@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Multiplication | PDC Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>
+                <h2>MatrixLab</h2>
+                <span>PDC WORKSPACE</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <a class="nav-item active" href="#workspace">▦ &nbsp; Matrix Workspace</a>
+        <a class="nav-item" href="#execution">⚡ &nbsp; Execution Modes</a>
+        <a class="nav-item" href="#results">▤ &nbsp; Results</a>
+        <a class="nav-item" href="#comparison">◫ &nbsp; Performance</a>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <span>Backend connection</span>
+            <strong>LOCAL</strong>
+            <p>Parallel and Distributed Computing Project</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">PARALLEL AND DISTRIBUTED COMPUTING</div>
+                <h1>Matrix Multiplication</h1>
+                <p>Execute, analyze and compare matrix computation algorithms.</p>
+            </div>
+
+            <div class="system-status">
+                <span></span> SYSTEM READY
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>EXECUTION MODES</span>
+                <strong>03</strong>
+                <small>Sequential · OpenMP · MPI</small>
+            </div>
+
+            <div class="stat-card">
+                <span>INPUT MATRICES</span>
+                <strong>02</strong>
+                <small>Matrix A and Matrix B</small>
+            </div>
+
+            <div class="stat-card">
+                <span>COMPUTATION</span>
+                <strong>AB = C</strong>
+                <small>Matrix multiplication</small>
+            </div>
+
+            <div class="stat-card">
+                <span>BACKEND</span>
+                <strong>C++</strong>
+                <small>Python Flask integration</small>
+            </div>
+        </section>
+
+        <!-- MATRIX WORKSPACE -->
+        <section class="panel" id="workspace">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">INPUT CONFIGURATION</div>
+                    <h2>Matrix Workspace</h2>
+                    <p>Configure dimensions and enter your matrix values.</p>
+                </div>
+
+                <button class="secondary-btn" id="generateBtn">
+                    ↻ Generate Matrices
+                </button>
+            </div>
+
+            <div class="dimension-bar">
+                <label>
+                    Rows A
+                    <input id="rowsA" type="number" min="1" max="12" value="2">
+                </label>
+
+                <label>
+                    Columns A
+                    <input id="colsA" type="number" min="1" max="12" value="3">
+                </label>
+
+                <div class="dimension-symbol">×</div>
+
+                <label>
+                    Rows B
+                    <input id="rowsB" type="number" min="1" max="12" value="3" readonly>
+                </label>
+
+                <label>
+                    Columns B
+                    <input id="colsB" type="number" min="1" max="12" value="2">
+                </label>
+
+                <div class="dimension-note">
+                    Columns A must equal Rows B
+                </div>
+            </div>
+
+            <div class="matrix-grid">
+
+                <div class="matrix-card">
+                    <div class="matrix-title">
+                        <div>
+                            <span class="matrix-letter">A</span>
+                            <strong>Matrix A</strong>
+                        </div>
+                        <span id="sizeA">2 × 3</span>
+                    </div>
+
+                    <div id="matrixA" class="matrix-input-grid"></div>
+                </div>
+
+                <div class="multiply-symbol">×</div>
+
+                <div class="matrix-card">
+                    <div class="matrix-title">
+                        <div>
+                            <span class="matrix-letter">B</span>
+                            <strong>Matrix B</strong>
+                        </div>
+                        <span id="sizeB">3 × 2</span>
+                    </div>
+
+                    <div id="matrixB" class="matrix-input-grid"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EXECUTION MODES -->
+        <section class="panel" id="execution">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">COMPUTATION CONTROL</div>
+                    <h2>Execution Workload</h2>
+                    <p>Select an execution mode and configure its workers.</p>
+                </div>
+            </div>
+
+            <div class="mode-grid">
+
+                <label class="mode-card">
+                    <input type="radio" name="mode" value="Sequential" checked>
+                    <span class="mode-icon">01</span>
+                    <strong>Sequential</strong>
+                    <small>Single-process execution</small>
+                </label>
+
+                <label class="mode-card">
+                    <input type="radio" name="mode" value="OpenMP">
+                    <span class="mode-icon">02</span>
+                    <strong>OpenMP</strong>
+                    <small>Shared-memory parallelism</small>
+                </label>
+
+                <label class="mode-card">
+                    <input type="radio" name="mode" value="MPI">
+                    <span class="mode-icon">03</span>
+                    <strong>MPI</strong>
+                    <small>Distributed-memory execution</small>
+                </label>
+
+            </div>
+
+            <div class="worker-controls">
+
+                <label>
+                    OpenMP Threads
+                    <input id="threads" type="number" min="1" max="256" value="4">
+                </label>
+
+                <label>
+                    MPI Processes
+                    <input id="processes" type="number" min="1" max="256" value="4">
+                </label>
+
+                <div class="worker-hint">
+                    Worker settings apply to their respective execution modes.
+                </div>
+
+            </div>
+
+            <div class="action-row">
+                <button id="runBtn" class="primary-btn">
+                    ▶ Run Selected Mode
+                </button>
+
+                <button id="compareBtn" class="secondary-btn">
+                    ▥ Compare All Modes
+                </button>
+            </div>
+
+            <div id="status" class="status-message">
+                Ready. Configure your matrices to begin.
+            </div>
+
+        </section>
+
+        <!-- RESULT MATRIX -->
+        <section class="panel" id="results">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">COMPUTATION OUTPUT</div>
+                    <h2>Result Matrix</h2>
+                    <p>Output generated by the selected C++ backend.</p>
+                </div>
+
+                <div id="resultTime" class="time-chip">
+                    TIME: -- ms
+                </div>
+            </div>
+
+            <div id="resultMatrix" class="result-area">
+                <div class="empty-state">
+                    Your result matrix will appear here after execution.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PERFORMANCE COMPARISON -->
+        <section class="panel" id="comparison">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">PERFORMANCE ANALYTICS</div>
+                    <h2>Performance Comparison</h2>
+                    <p>Compare execution times across all three modes.</p>
+                </div>
+
+                <div id="fastest" class="fastest-chip">
+                    FASTEST: --
+                </div>
+            </div>
+
+            <div class="benchmark-section">
+
+                <div class="benchmark-heading">
+                    <div>
+                        <h3>Execution Time by Matrix Size</h3>
+                        <p>Sequential vs OpenMP vs MPI</p>
+                    </div>
+
+                    <button id="refreshBenchmark" class="refresh-btn">
+                        Refresh Chart
+                    </button>
+                </div>
+
+                <div class="benchmark-card">
+
+                    <div class="chart-title">
+                        <h3>Benchmark Results</h3>
+                        <span>Time (milliseconds)</span>
+                    </div>
+
+                    <div id="benchmarkChart" class="benchmark-chart">
+                        <div class="empty-state">
+                            Loading benchmark data...
+                        </div>
+                    </div>
+
+                    <div class="chart-legend">
+                        <span>
+                            <i class="legend-sequential"></i>
+                            Sequential
+                        </span>
+
+                        <span>
+                            <i class="legend-openmp"></i>
+                            OpenMP
+                        </span>
+
+                        <span>
+                            <i class="legend-mpi"></i>
+                            MPI
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            MATRIXLAB <span>•</span> PARALLEL AND DISTRIBUTED COMPUTING
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>

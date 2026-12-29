@@ -1,0 +1,4 @@
+Matrix_Size,Execution_Mode,Processes,Execution_Time_ms
+100,MPI,4,0.389
+500,MPI,4,37.394
+1000,MPI,4,521.828

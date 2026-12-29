@@ -1,0 +1,4 @@
+Matrix_Size,Sequential_ms,OpenMP_ms,MPI_ms,OpenMP_Speedup,MPI_Speedup,Fastest_Mode
+100,2.001,0.67,0.389,2.99,5.14,MPI
+500,121.174,46.508,37.394,2.61,3.24,MPI
+1000,1458.04,517.547,521.828,2.82,2.79,OpenMP
