@@ -1,0 +1,4 @@
+Matrix_Size,Execution_Mode,Execution_Time_ms
+100,Sequential,2.001
+500,Sequential,121.174
+1000,Sequential,1458.040

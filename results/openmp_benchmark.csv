@@ -1,0 +1,4 @@
+Matrix_Size,Execution_Mode,Threads,Execution_Time_ms
+100,OpenMP,4,0.670
+500,OpenMP,4,46.508
+1000,OpenMP,4,517.547
